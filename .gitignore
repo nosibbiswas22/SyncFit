@@ -1,0 +1,13 @@
+# Java build output
+**/build/
+**/dist/
+**/target/
+*.class
+
+# NetBeans user-specific settings
+**/nbproject/private/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
