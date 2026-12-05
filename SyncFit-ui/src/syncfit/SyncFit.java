@@ -26,9 +26,9 @@ public class SyncFit extends Application {
     }
 
     static void applyWindowBranding(JFrame window) {
-        URL iconUrl = SyncFit.class.getResource("/syncfit/syncfit.jpg");
+        URL iconUrl = SyncFit.class.getResource("/syncfit/images/syncfit.png");
         if (iconUrl == null) {
-            throw new IllegalStateException("Missing app icon resource: /syncfit/syncfit.jpg");
+            throw new IllegalStateException("Missing app icon resource: /syncfit/images/syncfit.jpg");
         }
 
         window.setTitle("SyncFit");
