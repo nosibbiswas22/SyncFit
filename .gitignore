@@ -5,7 +5,7 @@
 *.class
 
 # NetBeans project files
-**/nbproject/
+**/nbproject/private/
 
 # Local environment and secrets
 .env
