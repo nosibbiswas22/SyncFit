@@ -1,0 +1,47 @@
+[
+  {
+    "id": "application-1001",
+    "jobId": "job-frontend",
+    "candidate": {
+      "id": "candidate-201",
+      "name": "Arif Rahman",
+      "headline": "Frontend Developer · CSE",
+      "email": "arif.rahman@example.com",
+      "skills": ["React", "JavaScript", "Git"]
+    },
+    "appliedAt": "2026-12-01",
+    "coverLetter": "I have built several React projects and can commit 15 hours each week alongside my studies.",
+    "resumeUrl": "https://example.com/resumes/arif-rahman",
+    "status": "PENDING"
+  },
+  {
+    "id": "application-1002",
+    "jobId": "job-frontend",
+    "candidate": {
+      "id": "candidate-202",
+      "name": "Samira Fariha",
+      "headline": "Frontend Developer · CSE",
+      "email": "samira.fariha@example.com",
+      "skills": ["JavaScript", "HTML", "CSS"]
+    },
+    "appliedAt": "2026-12-02",
+    "coverLetter": "I enjoy building accessible web experiences and am interested in learning from your frontend team.",
+    "resumeUrl": "https://example.com/resumes/samira-fariha",
+    "status": "PENDING"
+  },
+  {
+    "id": "application-1003",
+    "jobId": "job-web-intern",
+    "candidate": {
+      "id": "candidate-203",
+      "name": "Tanvir Noor",
+      "headline": "Web Developer · CSE",
+      "email": "tanvir.noor@example.com",
+      "skills": ["JavaScript", "HTML", "CSS"]
+    },
+    "appliedAt": "2026-12-03",
+    "coverLetter": "I am looking for an internship where I can contribute to real products while continuing my studies.",
+    "resumeUrl": "https://example.com/resumes/tanvir-noor",
+    "status": "PENDING"
+  }
+]
