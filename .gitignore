@@ -1,13 +1,56 @@
-# Java build output
-**/build/
-**/dist/
-**/target/
-*.class
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
-# NetBeans project files
-**/nbproject/private/
+# testing
+/coverage
 
-# Local environment and secrets
-.env
-.env.*
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
 !.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# SyncFit JavaFX frontend
+/frontend/target/
+/frontend/dist/
+/frontend/.idea/
+/frontend/*.iml
+
+# SyncFit Next.js backend
+/backend/node_modules/
+/backend/.next/
+/backend/out/
+/backend/build/
+/backend/coverage/
+/backend/.vercel/
+/backend/next-env.d.ts
+/backend/*.tsbuildinfo

@@ -1,0 +1,34 @@
+# Dependencies
+/node_modules/
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Next.js build output
+/.next/
+/out/
+/build/
+
+# Test and coverage output
+/coverage/
+
+# Environment files; keep the safe template in version control
+.env*
+!.env.example
+
+# Deployment and tooling output
+/.vercel/
+*.tsbuildinfo
+/next-env.d.ts
+
+# Logs and local OS files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.DS_Store
+*.pem
