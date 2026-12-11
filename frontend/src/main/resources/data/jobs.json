@@ -1,0 +1,54 @@
+[
+  {
+    "id": "job-frontend",
+    "ownerId": "demo-user",
+    "title": "Junior Frontend Developer",
+    "company": "Designly Studio",
+    "mode": "Remote",
+    "type": "Part-time",
+    "hours": 15,
+    "pay": "৳ 8k–12k",
+    "shift": "4:00 PM – 6:00 PM",
+    "deadline": "2027-01-15",
+    "skills": "React, JavaScript, Git"
+  },
+  {
+    "id": "job-web-intern",
+    "ownerId": "demo-user",
+    "title": "Web Development Intern",
+    "company": "ByteCraft Technologies",
+    "mode": "Hybrid",
+    "type": "Internship",
+    "hours": 20,
+    "pay": "৳ 6k–8k",
+    "shift": "1:00 PM – 5:00 PM",
+    "deadline": "2027-01-20",
+    "skills": "JavaScript, HTML, CSS"
+  },
+  {
+    "id": "job-support",
+    "ownerId": "partner-support",
+    "title": "IT Support Assistant",
+    "company": "PeopleFirst Ltd.",
+    "mode": "On-site",
+    "type": "Part-time",
+    "hours": 12,
+    "pay": "৳ 5k–7k",
+    "shift": "9:00 AM – 1:00 PM",
+    "deadline": "2027-01-12",
+    "skills": "Communication, Support"
+  },
+  {
+    "id": "job-design",
+    "ownerId": "partner-pixelnest",
+    "title": "UI/UX Design Intern",
+    "company": "PixelNest",
+    "mode": "Remote",
+    "type": "Internship",
+    "hours": 16,
+    "pay": "৳ 4k–6k",
+    "shift": "10:00 AM – 12:00 PM",
+    "deadline": "2027-01-30",
+    "skills": "Figma, Design"
+  }
+]
