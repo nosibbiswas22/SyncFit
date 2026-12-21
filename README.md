@@ -3,7 +3,7 @@
 
 # SyncFit
 
-**A university job and internship platform that connects students with opportunities**
+**Skill meets op**
 
 [![Java](https://img.shields.io/badge/Java-23-orange?logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![JavaFX](https://img.shields.io/badge/JavaFX-25-5382A1?logo=java&logoColor=white)](https://openjfx.io/)

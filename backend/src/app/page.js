@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-const repositoryUrl = "https://github.com/nosibbiswas22/SyncFit-app";
+const repositoryUrl = "https://github.com/nosibbiswas22/SyncFit";
 const releasesUrl = `${repositoryUrl}/releases`;
 const installerUrl = "/SyncFit-1.1.0.exe";
 
@@ -115,7 +115,7 @@ export default function Home() {
           </div>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500">
             <span>Windows 10 and 11</span>
-            <span>Version 1.0.0</span>
+            <span>Version 1.1.0</span>
             <span>Java runtime included</span>
           </div>
         </div>
