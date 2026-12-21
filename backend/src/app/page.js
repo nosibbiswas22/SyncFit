@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const repositoryUrl = "https://github.com/nosibbiswas22/SyncFit";
 const releasesUrl = `${repositoryUrl}/releases`;
@@ -6,17 +7,17 @@ const installerUrl = "/SyncFit-1.1.0.exe";
 
 const features = [
   {
-    number: "01",
+    icon: "search",
     title: "Find the right opportunity",
     description: "Explore remote, hybrid, and on-site roles with filters that help you focus.",
   },
   {
-    number: "02",
+    icon: "bookmark",
     title: "Keep your search in sync",
     description: "Save interesting jobs and keep track of every application from one place.",
   },
   {
-    number: "03",
+    icon: "profile",
     title: "Show what you can do",
     description: "Build your profile, share your skills, and connect with opportunities.",
   },
@@ -46,13 +47,32 @@ function ArrowIcon() {
   );
 }
 
+function ProjectIcon({ name, className = "h-5 w-5" }) {
+  const paths = {
+    search: <><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2" /></>,
+    bookmark: <path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.8L6 21V4.8Z" />,
+    profile: <><circle cx="12" cy="8" r="3.5" /><path d="M4.5 21a7.5 7.5 0 0 1 15 0" /></>,
+    briefcase: <><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2" /></>,
+    building: <><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3" /></>,
+    document: <><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" /><path d="M14 3v5h5M9 13h6m-6 4h6" /></>,
+    check: <path d="m5 12 4 4L19 6" />,
+    layers: <><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></>,
+    shield: <><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" /><path d="m9 12 2 2 4-4" /></>,
+  };
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      {paths[name]}
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <main className="overflow-hidden bg-[#f7f8f5] text-[#12221b]">
       <div className="bg-[#103b2d] px-4 py-2.5 text-center text-sm font-medium text-white">
-        SyncFit Desktop 1.1.0 is ready for Windows
+        Find opportunities and manage your next move in SyncFit
         <a href="#download" className="ml-2 inline-flex items-center gap-1 font-semibold text-[#c8f49b] hover:text-white">
-          Get the installer <ArrowIcon />
+          Get the desktop app <ArrowIcon />
         </a>
       </div>
 
@@ -71,12 +91,18 @@ export default function Home() {
           <a href="#features" className="hidden text-sm font-semibold text-slate-600 transition hover:text-[#146142] sm:inline">
             Features
           </a>
+          <a href="#how-it-works" className="hidden text-sm font-semibold text-slate-600 transition hover:text-[#146142] lg:inline">
+            How it works
+          </a>
+          <Link href="/login" className="hidden text-sm font-semibold text-slate-600 transition hover:text-[#146142] sm:inline">
+            Sign in
+          </Link>
           <a href={releasesUrl} target="_blank" rel="noreferrer" className="hidden text-sm font-semibold text-slate-600 transition hover:text-[#146142] sm:inline">
             GitHub
           </a>
-          <a href="#download" className="rounded-full bg-[#123e2e] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1c5a40] sm:px-5">
-            Download app
-          </a>
+          <Link href="/login?mode=signup" className="landing-button landing-button-primary landing-button-nav">
+            Get started
+          </Link>
         </nav>
       </header>
 
@@ -87,36 +113,34 @@ export default function Home() {
             Skills meet opportunity
           </p>
           <h1 className="mt-7 max-w-2xl text-5xl font-bold leading-[1.04] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
-            Your next step
+            Find work that
             <br />
-            starts with <span className="text-[#26724b]">SyncFit.</span>
+            fits your <span className="text-[#26724b]">next move.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600 sm:text-xl">
-            Find opportunities, save roles worth pursuing, and manage your
-            applications with one focused desktop experience.
+            Discover flexible jobs, build a profile employers can understand,
+            and keep every application in sync — all in one workspace.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/login?mode=signup"
+              className="landing-button landing-button-primary landing-button-large"
+            >
+              Create your free account
+              <ArrowIcon />
+            </Link>
             <a
               href={installerUrl}
               download="SyncFit-1.1.0.exe"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#176341] px-6 py-4 font-semibold text-white shadow-lg shadow-[#176341]/20 transition hover:-translate-y-0.5 hover:bg-[#104b30]"
+              className="landing-button landing-button-secondary landing-button-large"
             >
               <DownloadIcon />
-              Download for Windows
-            </a>
-            <a
-              href={releasesUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-4 font-semibold text-slate-800 transition hover:border-[#9bbca3] hover:bg-[#f1f7f0]"
-            >
-              View GitHub releases <ArrowIcon />
+              Get the Windows app
             </a>
           </div>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500">
-            <span>Windows 10 and 11</span>
-            <span>Version 1.1.0</span>
-            <span>Java runtime included</span>
+            <span>One account for candidates and employers</span>
+            <span>Simple, focused, and free to get started</span>
           </div>
         </div>
 
@@ -130,7 +154,7 @@ export default function Home() {
                 <span className="h-2.5 w-2.5 rounded-full bg-[#e6c878]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#8cc68a]" />
               </div>
-              <span className="text-xs font-medium text-slate-400">SyncFit desktop preview</span>
+              <span className="text-xs font-medium text-slate-400">A glimpse of your SyncFit workspace</span>
             </div>
             <div className="grid gap-4 p-3 sm:grid-cols-[0.8fr_1.2fr] sm:gap-5 sm:p-5">
               <div className="flex flex-col items-center justify-center rounded-2xl bg-[#f5f8f3] p-5 text-center">
@@ -182,19 +206,84 @@ export default function Home() {
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#26724b]">A simpler job search</p>
             <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Stay focused on what comes next.</h2>
             <p className="mt-4 text-lg leading-8 text-slate-600">
-              Everything you need to search and manage opportunities, brought together in one place.
+              A clearer way to find the right role, share your potential, and help great teams meet great people.
             </p>
           </div>
           <div className="mt-11 grid gap-5 md:grid-cols-3">
-            {features.map(({ number, title, description }) => (
-              <article key={number} className="rounded-2xl border border-[#e6ebe3] bg-[#fbfcfa] p-6 sm:p-7">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf3e6] text-sm font-bold text-[#26724b]">
-                  {number}
-                </span>
+            {features.map(({ icon, title, description }) => (
+              <article key={title} className="landing-feature-card rounded-2xl border border-[#e6ebe3] bg-[#fbfcfa] p-6 sm:p-7">
+                <span className="landing-feature-icon"><ProjectIcon name={icon} /></span>
                 <h3 className="mt-6 text-lg font-bold">{title}</h3>
                 <p className="mt-3 leading-7 text-slate-600">{description}</p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#f7f8f5]">
+        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-10 lg:py-24">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#26724b]">One account, two perspectives</p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Make opportunity work both ways.</h2>
+            <p className="mt-4 text-lg leading-8 text-slate-600">Whether you&apos;re building your career or growing a team, SyncFit gives you the tools to take the next step.</p>
+          </div>
+          <div className="landing-persona-grid mt-11">
+            <article className="landing-persona-card">
+              <div className="landing-persona-icon"><ProjectIcon name="profile" className="h-6 w-6" /></div>
+              <p className="landing-persona-label">FOR STUDENTS &amp; CANDIDATES</p>
+              <h3>Find a role that fits your life.</h3>
+              <p className="landing-persona-copy">Keep your search focused, your profile current, and your application progress easy to follow.</p>
+              <ul>
+                <li><ProjectIcon name="check" /> Explore part-time work and internships</li>
+                <li><ProjectIcon name="check" /> Save roles and apply with a personal note</li>
+                <li><ProjectIcon name="check" /> Track decisions from one workspace</li>
+              </ul>
+              <Link href="/login?mode=signup" className="landing-persona-link">Build your profile <ArrowIcon /></Link>
+            </article>
+            <article className="landing-persona-card landing-persona-employer">
+              <div className="landing-persona-icon"><ProjectIcon name="building" className="h-6 w-6" /></div>
+              <p className="landing-persona-label">FOR EMPLOYERS &amp; TEAMS</p>
+              <h3>Meet people ready to contribute.</h3>
+              <p className="landing-persona-copy">Share clear role details and review applications in a straightforward hiring workspace.</p>
+              <ul>
+                <li><ProjectIcon name="check" /> Publish roles with schedule and pay details</li>
+                <li><ProjectIcon name="check" /> Review candidate profiles and applications</li>
+                <li><ProjectIcon name="check" /> Update application decisions as you go</li>
+              </ul>
+              <Link href="/login?mode=signup" className="landing-persona-link">Post an opportunity <ArrowIcon /></Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="border-y border-[#e5e9e1] bg-white">
+        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-10 lg:py-24">
+          <div className="max-w-2xl">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#26724b]">A clear path forward</p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">From first look to next step.</h2>
+            <p className="mt-4 text-lg leading-8 text-slate-600">SyncFit brings the everyday parts of a job search and hiring journey into one connected flow.</p>
+          </div>
+          <div className="landing-steps mt-11">
+            <article className="landing-step-card"><span className="landing-step-number">01</span><span className="landing-step-icon"><ProjectIcon name="search" /></span><h3>Explore opportunities</h3><p>Search open roles by title, company, job type, and work mode.</p></article>
+            <article className="landing-step-card"><span className="landing-step-number">02</span><span className="landing-step-icon"><ProjectIcon name="document" /></span><h3>Make your move</h3><p>Share a short application note and an optional resume or portfolio link.</p></article>
+            <article className="landing-step-card"><span className="landing-step-number">03</span><span className="landing-step-icon"><ProjectIcon name="layers" /></span><h3>Keep everything in sync</h3><p>Return to your applications, saved roles, profile, and job posts whenever you need.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#f7f8f5]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-16 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-10">
+          <div className="max-w-2xl">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#26724b]">The technology behind SyncFit</p>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight">A desktop and web experience, connected to one platform.</h2>
+            <p className="mt-3 leading-7 text-slate-600">SyncFit pairs a JavaFX desktop client with a Next.js web application and API, backed by MongoDB.</p>
+          </div>
+          <div className="landing-tech-list" aria-label="Technology stack">
+            <span><ProjectIcon name="briefcase" /> Java 23 · JavaFX 25</span>
+            <span><ProjectIcon name="layers" /> Next.js 16</span>
+            <span><ProjectIcon name="building" /> MongoDB · Mongoose</span>
+            <span><ProjectIcon name="shield" /> JWT sessions</span>
           </div>
         </div>
       </section>
@@ -207,15 +296,21 @@ export default function Home() {
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#c8f49b]">Get started today</p>
               <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Ready to find your fit?</h2>
               <p className="mt-4 leading-7 text-white/75">
-                Download the SyncFit Windows installer and start exploring opportunities.
-                The installer is also available with the project release on GitHub.
+                Create your account to start exploring opportunities. Prefer desktop?
+                Download the Windows app or visit the project releases on GitHub.
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+              <Link
+                href="/login?mode=signup"
+                className="landing-button landing-button-on-dark"
+              >
+                Get started <ArrowIcon />
+              </Link>
               <a
                 href={installerUrl}
                 download="SyncFit-1.1.0.exe"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c8f49b] px-6 py-3.5 font-bold text-[#123e2e] transition hover:bg-white"
+                className="landing-button landing-button-accent"
               >
                 <DownloadIcon />
                 Download EXE
@@ -224,7 +319,7 @@ export default function Home() {
                 href={releasesUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3.5 font-semibold text-white transition hover:bg-white/10"
+                className="landing-button landing-button-dark-outline"
               >
                 Releases <ArrowIcon />
               </a>
@@ -242,7 +337,7 @@ export default function Home() {
             <p className="mt-3 font-mono text-sm text-slate-500">github.com/nosibbiswas22/SyncFit</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href={repositoryUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#13251b] px-5 py-3 font-semibold text-white transition hover:bg-[#28533b]">
+            <a href={repositoryUrl} target="_blank" rel="noreferrer" className="landing-button landing-button-github">
               <GithubIcon /> View repository
             </a>
             <a href={releasesUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-3 font-semibold text-slate-800 transition hover:border-[#9bbca3] hover:bg-[#f1f7f0]">
