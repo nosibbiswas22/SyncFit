@@ -239,7 +239,7 @@ export default function Home() {
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#26724b]">Open source on GitHub</p>
             <h2 className="mt-3 text-2xl font-bold tracking-tight">Follow SyncFit&apos;s progress.</h2>
             <p className="mt-2 text-slate-600">Browse the code, check release notes, or follow the project repository.</p>
-            <p className="mt-3 font-mono text-sm text-slate-500">github.com/nosibbiswas22/SyncFit-app</p>
+            <p className="mt-3 font-mono text-sm text-slate-500">github.com/nosibbiswas22/SyncFit</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <a href={repositoryUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#13251b] px-5 py-3 font-semibold text-white transition hover:bg-[#28533b]">
